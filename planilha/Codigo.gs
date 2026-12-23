@@ -310,7 +310,7 @@ function livres_(grupo, para) {
 // ——— os e-mails ———
 
 function cartaPresente_(p) {
-  carta_(p, `${p.nome}, alguém da BC tirou você`, `Oi, ${p.nome}!`, ['Você recebeu o seu presente no Amigo Secreto da Brazil Conference.', 'Alguém da equipe escolheu pensando em você e escreveu o porquê. O presente é de mentirinha. O recado é de verdade.', 'No final, você ainda vira estrela de filme natalino brasileiro. Salva o pôster e agradece no grupo quem te mandou o presente.'], 'Abrir meu presente', 'presente_recebido');
+  carta_(p, `${p.nome}, alguém da BC tirou você`, `Oi, ${p.nome}!`, ['Você recebeu o seu presente no Amigo Secreto da Brazil Conference.', 'Alguém da equipe escolheu pensando em você e escreveu o porquê. O presente é de mentirinha. O recado é de verdade.', 'No final, você ainda vira estrela de filme natalino brasileiro. Baixa o seu cartão de Natal e agradece no grupo quem te mandou o presente.'], 'Abrir meu presente', 'presente_recebido');
 }
 
 function carta_(p, assunto, titulo, corpo, botao, conteudo) {
