@@ -13,21 +13,19 @@ Leva uns 10 minutos, no computador, uma vez só. Entre antes na sua conta pessoa
 1. Crie o repositório [neste link](https://github.com/new?name=amigo-secreto-bc&visibility=public&description=Amigo+Secreto+da+Brazil+Conference), marcado como **Public**, com a opção **Add README** ligada.
 2. No repositório, **Settings > Pages**. Em "Branch", escolha **main** e **/ (root)**, e salve.
 
-Depois é só mandar o endereço `/exec` no projeto. Com ele, os dois links entram no ar:
-- Gravação: https://rogeriobie2016-ship-it.github.io/amigo-secreto-bc/gravacao/
-- Organizadores: https://rogeriobie2016-ship-it.github.io/amigo-secreto-bc/organizadores/
+Depois é só mandar o endereço `/exec` no projeto. Com ele, o jogo entra no ar:
+- https://rogeriobie2016-ship-it.github.io/amigo-secreto-bc/organizadores/
 
 ## No dia a dia, pelo menu Amigo Secreto
 - **2. Ver como está**: quantos cadastros, presentes e e-mails na fila.
-- **Gravação (link 1)**: não precisa de sorteio. Conforme as pessoas se cadastram, o jogo já mostra quem cada uma tirou.
-- **3a. Completar os pares da gravação (link 1)**: um clique só, quando o cadastro da gravação terminar. Resolve quem entrou por último e ficou sem par. Não mexe nos organizadores.
-- **3b. Sortear só os organizadores (link 2)**: quando o cadastro dos organizadores terminar. Não mexe na gravação.
-  - Organizador que se cadastrar depois do sorteio fica esperando: clique de novo no 3b e os atrasados formam outra roda, com pelo menos duas pessoas.
+- **3. Sortear quem ainda não tem par**: quando o cadastro terminar. Quem já tem par não muda.
+  - Quem se cadastrar depois fica esperando: clique de novo e os atrasados formam outra roda. Com três ou mais, cada um manda e recebe 2.
 - **4. Ver quem ainda não escolheu**: para cobrar no grupo.
 - **6. Entregar os presentes agora** ou **Ligar a entrega automática no dia**: manda o e-mail "chegou presente para você". No dia, sai um e-mail por pessoa, mesmo com dois presentes.
 
 ## Bom saber
 - Um Gmail comum manda até 100 e-mails por dia. Cadastro e sorteio não gastam e-mail. Se passar de 100 pessoas, a entrega automática continua no dia seguinte. No site, todo mundo já pode abrir na hora marcada.
 - Aba **Ajustes**: data de chegada, quantos presentes cada pessoa manda, e cadastro aberto ou fechado.
-- No link da gravação, o presente abre assim que é enviado. No dos organizadores, em 25/12 às 8h de Boston.
+- Os presentes abrem em 25/12 às 8h de Boston.
+- O link antigo da gravação leva para o mesmo jogo, e o link pessoal de quem se cadastrou por ele continua valendo.
 - Mudou o `Codigo.gs`? **Implantar > Gerenciar implantações > lápis > Nova versão**. Assim o endereço continua o mesmo.

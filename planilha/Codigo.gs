@@ -10,10 +10,11 @@
  * Passo a passo em LEIA-ME.md.
  */
 
-/** Os presentes de cada grupo, e a reserva que entra quando os do link 1 acabam. Gerado por scripts/planilha.mjs. */
+/** Os presentes de cada grupo, e a reserva que entra quando os principais acabam. Gerado por scripts/planilha.mjs. */
 const PRESENTES = {"video":["taca-cafu","vira-tempo","nazare","caramelo","trio","vitrola","ecobag","microfone","globo","paodequeijo","chinelomae","passa"],"todos":["taca-cafu","vira-tempo","nazare","caramelo","trio","vitrola","ecobag","microfone","convite","fone","caderno","abada","pandeiro","spray","receita","calculadora","cacto","caneca","timbau","pouso","escada","congelamento","aviaozinho","globo","passagem","bomdia","capa","diploma","tacaca","boi","rede","cordel","pequi","terere","paodequeijo","isopor","chimarrao","casaco","passa","panetone","ondinhas","farofa","tia","abraco","chinelomae","crachafixo","garrafacafe","casacos","carregador","cadeira","comentario","oculosprograma","mapatia","tradutor","guardanapo","tenis","fonetraducao","primeirafila","bateria","fotopalestrante","cadernobc","sono","wifi","micdavez","slide","guardavento","brinde","brasilia","metro","turbante","bolsa","oculosagostinho","taxi","pasteldona","vassoura","barril","sanduiche","marreta","buzina","bacalhau","sofa","banquinho","violao","capaze","bau","porta","paredao","confessionario","lider","plantao","fantastico","voice","lencinho","piao","discoxuxa","nave","milhao","maisumslide","ata","audio","printfamilia","corrente","bencao","rica","convidado2","azuldourado","oculospixel","sextou","pombo","capivara","gato","vaquinha","filtro","legenda","figurinha","joinha","sumido","acai","muiraquita","redebarco","banhocheiro","leque","castanha","farinhadagua","guardabelem","sombrinha","sanfona","chapeucouro","cuscuzeira","fitinha","acaraje","bonecoolinda","jangada","quadrilha","renda","berrante","onca","violacaipira","pamonha","empadao","ipe","tesourinha","chinelobonito","bonde","cadeirapraia","pastelfeira","uai","moqueca","guardasp","pandeiroroda","coxinha","poncho","espeto","pinhao","barreado","capacuritiba","canecablumenau","gralha","tainha","brigadeiro","marmita","bolocenoura","guarana","coador","farofachurrasco","feijoada","arroz","pacoca","leitecond","tapioca","docinho","estrogonofe","hotdog","romeu","tempero","sacolas","toalha","filtrobarro","latabiscoito","capacontrole","galinha","album","fita","tamagotchi","merendeira","interclasse","caneta","cartolina","radio","portao","meia","peru","pave","metas","meiaamarela","lentilha","especial","piscapisca","roma","fotofamilia","taca-cafu-a","taca-cafu-b","vira-tempo-a","vira-tempo-b","bomdia-a","bomdia-b","nazare-a","nazare-b","caramelo-a","caramelo-b","trio-a","trio-b","garrafacafe-a","garrafacafe-b","tradutor-a","tradutor-b","paredao-a","paredao-b","printfamilia-a","printfamilia-b","capivara-a","capivara-b","cordel-a","cordel-b","bonecoolinda-a","bonecoolinda-b","paodequeijo-a","paodequeijo-b","chimarrao-a","chimarrao-b","marmita-a","marmita-b","chinelomae-a","chinelomae-b","passa-a","passa-b","pave-a","pave-b","metas-a","metas-b"],"reserva_video":["taca-cafu-a","taca-cafu-b","vira-tempo-a","vira-tempo-b","nazare-a","nazare-b","caramelo-a","caramelo-b","trio-a","trio-b","paodequeijo-a","paodequeijo-b","chinelomae-a","chinelomae-b","passa-a","passa-b"]};
 
-const GRUPOS = { video: 'Galera do vídeo', todos: 'Organizadores' };
+// Um grupo só. Os dois links do começo (gravação e organizadores) foram juntados em 23/12/2026.
+const GRUPOS = { todos: 'Amigo Secreto' };
 const FUSO = 'America/New_York';
 const ABAS = {
   Pessoas: ['id', 'grupo', 'nome', 'email', 'funcao', 'area', 'cidade', 'codigo', 'criado', 'tirou', 'reenvios', 'ultimo_reenvio'],
@@ -22,12 +23,9 @@ const ABAS = {
 };
 const AJUSTES = [
   ['cadastro', 'aberto', 'Escreva "fechado" para parar de receber cadastros.'],
-  ['chega_em_video', '', 'Link 1: quando os presentes podem ser abertos, no horário de Boston. Vazio: na hora em que são enviados.'],
-  ['chega_em_todos', '2026-12-25 08:00', 'Link 2: quando os presentes podem ser abertos, no horário de Boston.'],
-  ['presentes_video', '2', 'Link 1: quantos presentes cada pessoa manda e recebe.'],
-  ['presentes_todos', '2', 'Link 2: quantos presentes cada pessoa manda e recebe.'],
-  ['site_video', 'https://rogeriobie2016-ship-it.github.io/amigo-secreto-bc/gravacao/', 'Endereço do link 1, da galera do vídeo.'],
-  ['site_todos', 'https://rogeriobie2016-ship-it.github.io/amigo-secreto-bc/organizadores/', 'Endereço do link 2, de todos os organizadores.'],
+  ['chega_em_todos', '2026-12-25 08:00', 'Quando os presentes podem ser abertos, no horário de Boston.'],
+  ['presentes_todos', '2', 'Quantos presentes cada pessoa manda e recebe.'],
+  ['site_todos', 'https://rogeriobie2016-ship-it.github.io/amigo-secreto-bc/organizadores/', 'Endereço do jogo.'],
 ];
 const LIMITE = { nome: 40, email: 120, funcao: 60, area: 80, cidade: 60, recado: 400, pessoas: 600, reenvios: 3, reserva: 15 };
 
@@ -39,8 +37,7 @@ function onOpen() {
     .addItem('1. Preparar a planilha', 'preparar')
     .addItem('2. Ver como está', 'situacao')
     .addSeparator()
-    .addItem('3a. Completar os pares da gravação (link 1)', 'completarGravacao')
-    .addItem('3b. Sortear só os organizadores (link 2)', 'sortearOrganizadores')
+    .addItem('3. Sortear quem ainda não tem par', 'sortearOrganizadores')
     .addItem('4. Ver quem ainda não escolheu', 'faltam')
     .addSeparator()
     .addItem('5. Mandar um e-mail de teste para mim', 'testar')
@@ -71,50 +68,6 @@ function situacao() {
   dizer_(`${linhas.join('\n')}\n\nE-mails que a conta ainda pode mandar hoje: ${MailApp.getRemainingDailyQuota()}.`);
 }
 
-// Um sorteio por link: os cadastros fecham em horas diferentes, e um não pode mexer no outro.
-// Link 1: ninguém espera sorteio. Cada cadastro novo já entra na conta, e aqui só se resolve quem sobrou no fim.
-const NA_HORA = 'video';
-
-/** Quem ainda pode mandar para quem ainda precisa receber, na ordem de chegada. O que já foi tirado não muda. */
-function ligar_(todas, n) {
-  const tirou = Object.fromEntries(todas.map((p) => [p.id, p.tirou.split(' ').filter(Boolean)]));
-  const recebe = (id) => todas.filter((p) => tirou[p.id].includes(id)).length;
-  // quem acabou de entrar tira primeiro. Com um presente por pessoa, ninguém tira quem o tirou: fecha roda de três
-  const troca = (p, q) => n === 1 && tirou[q.id].includes(p.id);
-  todas.slice().reverse().forEach((p) => todas.forEach((q) => {
-    if (p !== q && tirou[p.id].length < n && !tirou[p.id].includes(q.id) && recebe(q.id) < n && !troca(p, q)) tirou[p.id].push(q.id);
-  }));
-  return { tirou, recebe };
-}
-const quantos_ = (g) => Math.max(1, Math.floor(Number(ajustes_()[`presentes_${g}`])) || 1);
-const guardar_ = (todas, tirou) => todas.forEach((p) => tirou[p.id].join(' ') !== p.tirou && gravar_('Pessoas', p.linha, 'tirou', tirou[p.id].join(' ')));
-
-function completarGravacao() {
-  const trava = travar_();
-  try {
-    const todas = pessoas_().filter((p) => p.grupo === NA_HORA);
-    if (todas.length < 2) return void dizer_('Ainda não tem gente suficiente. Precisa de pelo menos duas pessoas.');
-    const n = Math.min(todas.length - 1, quantos_(NA_HORA));
-    const { tirou, recebe } = ligar_(todas, n);
-    // quem sobrou manda para quem tem menos e recebe de quem mandou menos: alguém fica com um presente a mais
-    const mudou = new Set();
-    todas.forEach((p) => {
-      while (tirou[p.id].length < n) {
-        const para = embaralhar_(todas.filter((q) => q !== p && !tirou[p.id].includes(q.id))).sort((a, b) => recebe(a.id) - recebe(b.id))[0];
-        tirou[p.id].push(para.id);
-      }
-      while (recebe(p.id) < n) {
-        const de = embaralhar_(todas.filter((q) => q !== p && !tirou[q.id].includes(p.id))).sort((a, b) => tirou[a.id].length - tirou[b.id].length || tirou[p.id].includes(a.id) - tirou[p.id].includes(b.id))[0];
-        tirou[de.id].push(p.id);
-      }
-    });
-    todas.forEach((p) => tirou[p.id].join(' ') !== p.tirou && mudou.add(p.nome));
-    guardar_(todas, tirou);
-    dizer_(mudou.size ? `Pronto, ninguém ficou de fora. Estas pessoas têm mais um presente para mandar, avise no grupo:\n\n${[...mudou].join(', ')}` : 'Todo mundo da gravação já tem o seu par.');
-  } finally {
-    trava.releaseLock();
-  }
-}
 function sortearOrganizadores() {
   sortear_('todos');
 }
@@ -158,7 +111,7 @@ function entregarSozinho() {
 
 function entregar_(sozinho) {
   const abertos = Object.keys(GRUPOS).filter(chegou_);
-  if (!abertos.length) return void (sozinho || dizer_('Ainda não chegou a hora marcada em Ajustes (chega_em_video e chega_em_todos, horário de Boston).'));
+  if (!abertos.length) return void (sozinho || dizer_('Ainda não chegou a hora marcada em Ajustes (chega_em_todos, horário de Boston).'));
   const trava = travar_();
   try {
     // ninguém fica sem no dia: o que não foi enviado sai da árvore da BC. Sem data marcada, a conta segue aberta
@@ -194,7 +147,7 @@ function entregar_(sozinho) {
 function ligarEntrega() {
   desligarEntrega_();
   ScriptApp.newTrigger('entregarSozinho').timeBased().everyMinutes(15).create();
-  dizer_(`Ligada. Link 2: os e-mails saem sozinhos a partir de ${ajustes_().chega_em_todos} (horário de Boston). Link 1: cada pessoa recebe o aviso quando todos os presentes dela tiverem chegado.`);
+  dizer_(`Ligada. Os e-mails saem sozinhos a partir de ${ajustes_().chega_em_todos} (horário de Boston).`);
 }
 function desligarEntrega() {
   desligarEntrega_();
@@ -255,11 +208,6 @@ const ACOES = {
       const codigo = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '');
       aba_('Pessoas').appendRow([Utilities.getUuid().slice(0, 8), grupo, nome, email, funcao, area, cidade, codigo, agora_(), '', '0', ''].map(texto_));
       SpreadsheetApp.flush();
-      if (grupo === NA_HORA) {
-        const dela = pessoas_().filter((p) => p.grupo === grupo);
-        guardar_(dela, ligar_(dela, quantos_(grupo)).tirou);
-        SpreadsheetApp.flush();
-      }
       return Object.assign({ codigo }, retrato_(pessoa_(codigo)));
     } finally {
       trava.releaseLock();
@@ -333,8 +281,6 @@ function retrato_(p) {
     chegaEm: quando ? quando.toISOString() : null,
     tirou: devo.length && !prazo ? quem(devo[0]) : null,
     restam: prazo ? 0 : devo.length,
-    // no link 1, quantas pessoas ainda faltam aparecer para ela mandar
-    espera: p.grupo === NA_HORA ? Math.max(0, quantos_(p.grupo) - p.tirou.split(' ').filter(Boolean).length) : 0,
     mandei: dados.filter((x) => x.de === p.id).map((x) => ({ presente: x.presente, recado: x.recado, musica: x.musica, para: quem(x.para) })),
     ganhei: aberto ? dados.filter((x) => x.para === p.id).map((x) => ({ presente: x.presente, recado: x.recado, musica: x.musica, de: quem(x.de) })) : [],
     livres: devo.length && !prazo ? livres_(p.grupo, devo[0]) : [],
@@ -391,9 +337,10 @@ const agora_ = () => new Date().toISOString();
 const escapar_ = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 /** O apóstrofo faz a planilha guardar como texto: nem fórmula, nem data trocada. */
 const texto_ = (v) => `'${v}`;
+/** Página antiga da gravação ainda aberta em algum celular: entra no mesmo grupo. */
 const grupo_ = (g) => {
-  if (!Object.prototype.hasOwnProperty.call(GRUPOS, g)) throw erro_('pedido');
-  return g;
+  if (g !== 'todos' && g !== 'video') throw erro_('pedido');
+  return 'todos';
 };
 function limpar_(v, max, linhas) {
   if (typeof v !== 'string') return '';
