@@ -19,7 +19,9 @@ Depois é só mandar o endereço `/exec` no projeto. Com ele, os dois links entr
 
 ## No dia a dia, pelo menu Amigo Secreto
 - **2. Ver como está**: quantos cadastros, presentes e e-mails na fila.
-- **3. Fazer o sorteio**: quando o cadastro terminar. Sorteia os dois links, cada um no seu grupo. Se só um dos grupos estiver completo, espere: quem ainda não se cadastrou fica para outra roda.
+- **3a. Sortear só a gravação (link 1)**: quando o cadastro da gravação terminar. Não mexe nos organizadores.
+- **3b. Sortear só os organizadores (link 2)**: quando o cadastro dos organizadores terminar. Não mexe na gravação.
+  - Quem se cadastrar depois do sorteio do seu link fica esperando: clique de novo no mesmo item e os atrasados formam outra roda, com pelo menos duas pessoas.
 - **4. Ver quem ainda não escolheu**: para cobrar no grupo.
 - **6. Entregar os presentes agora** ou **Ligar a entrega automática no dia**: manda o e-mail "você recebeu o seu presente".
 

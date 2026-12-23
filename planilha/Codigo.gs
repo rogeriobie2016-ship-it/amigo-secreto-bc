@@ -39,7 +39,8 @@ function onOpen() {
     .addItem('1. Preparar a planilha', 'preparar')
     .addItem('2. Ver como está', 'situacao')
     .addSeparator()
-    .addItem('3. Fazer o sorteio', 'sortear')
+    .addItem('3a. Sortear só a gravação (link 1)', 'sortearGravacao')
+    .addItem('3b. Sortear só os organizadores (link 2)', 'sortearOrganizadores')
     .addItem('4. Ver quem ainda não escolheu', 'faltam')
     .addSeparator()
     .addItem('5. Mandar um e-mail de teste para mim', 'testar')
@@ -70,20 +71,25 @@ function situacao() {
   dizer_(`${linhas.join('\n')}\n\nE-mails que a conta ainda pode mandar hoje: ${MailApp.getRemainingDailyQuota()}.`);
 }
 
-/** Uma roda só por grupo: cada um dá para os próximos da roda e recebe dos anteriores, a mesma conta para todos. Quem chega depois entra em outra roda. */
-function sortear() {
+// Um sorteio por link: os cadastros fecham em horas diferentes, e sortear um não pode mexer no outro.
+function sortearGravacao() {
+  sortear_('video');
+}
+function sortearOrganizadores() {
+  sortear_('todos');
+}
+
+/** Uma roda só: cada um dá para os próximos da roda e recebe dos anteriores, a mesma conta para todos. Quem chega depois entra em outra roda. */
+function sortear_(g) {
   const trava = travar_();
   try {
-    const recados = Object.keys(GRUPOS).map((g) => {
-      const fora = pessoas_().filter((p) => p.grupo === g && !p.tirou);
-      if (!fora.length) return `${GRUPOS[g]}: ninguém esperando sorteio.`;
-      if (fora.length < 2) return `${GRUPOS[g]}: só uma pessoa esperando. O sorteio precisa de pelo menos duas.`;
-      const roda = embaralhar_(fora);
-      const n = Math.min(roda.length - 1, Math.max(1, Math.floor(Number(ajustes_()[`presentes_${g}`])) || 1));
-      roda.forEach((p, i) => gravar_('Pessoas', p.linha, 'tirou', Array.from({ length: n }, (_, j) => roda[(i + 1 + j) % roda.length].id).join(' ')));
-      return `${GRUPOS[g]}: ${roda.length} pessoas sorteadas. Cada uma manda e recebe ${n} presente(s).`;
-    });
-    dizer_(`${recados.join('\n')}\n\nAvise no grupo: o site já mostra para cada pessoa quem ela tirou.`);
+    const fora = pessoas_().filter((p) => p.grupo === g && !p.tirou);
+    if (!fora.length) return void dizer_(`${GRUPOS[g]}: ninguém esperando sorteio.`);
+    if (fora.length < 2) return void dizer_(`${GRUPOS[g]}: só uma pessoa esperando. O sorteio precisa de pelo menos duas.`);
+    const roda = embaralhar_(fora);
+    const n = Math.min(roda.length - 1, Math.max(1, Math.floor(Number(ajustes_()[`presentes_${g}`])) || 1));
+    roda.forEach((p, i) => gravar_('Pessoas', p.linha, 'tirou', Array.from({ length: n }, (_, j) => roda[(i + 1 + j) % roda.length].id).join(' ')));
+    dizer_(`${GRUPOS[g]}: ${roda.length} pessoas sorteadas. Cada uma manda e recebe ${n} presente(s).\n\nAvise no grupo: o site já mostra para cada pessoa quem ela tirou.`);
   } finally {
     trava.releaseLock();
   }
