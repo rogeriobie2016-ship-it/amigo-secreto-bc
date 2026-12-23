@@ -2,7 +2,7 @@
  * Amigo Secreto da Brazil Conference: cadastro, sorteio e e-mails.
  * Mora dentro de uma Planilha Google, na conta que vai mandar os e-mails.
  *
- * Um Gmail comum só manda 100 e-mails por dia. Por isso cada pessoa recebe um só: "você recebeu o seu presente".
+ * Um Gmail comum só manda 100 e-mails por dia. Por isso cada pessoa recebe um só, mesmo com dois presentes.
  * O cadastro e o sorteio aparecem no próprio site. O que passar do limite entra na fila e sai no dia seguinte.
  *
  * Nada sai sozinho: sorteio e entrega só acontecem pelo menu "Amigo Secreto". A única exceção é quando alguém
@@ -24,8 +24,8 @@ const AJUSTES = [
   ['cadastro', 'aberto', 'Escreva "fechado" para parar de receber cadastros.'],
   ['chega_em_video', '', 'Link 1: quando os presentes podem ser abertos, no horário de Boston. Vazio: na hora em que são enviados.'],
   ['chega_em_todos', '2026-12-25 08:00', 'Link 2: quando os presentes podem ser abertos, no horário de Boston.'],
-  ['presentes_video', '1', 'Link 1: quantos presentes cada pessoa manda e recebe.'],
-  ['presentes_todos', '1', 'Link 2: quantos presentes cada pessoa manda e recebe.'],
+  ['presentes_video', '2', 'Link 1: quantos presentes cada pessoa manda e recebe.'],
+  ['presentes_todos', '2', 'Link 2: quantos presentes cada pessoa manda e recebe.'],
   ['site_video', 'https://rogeriobie2016-ship-it.github.io/amigo-secreto-bc/gravacao/', 'Endereço do link 1, da galera do vídeo.'],
   ['site_todos', 'https://rogeriobie2016-ship-it.github.io/amigo-secreto-bc/organizadores/', 'Endereço do link 2, de todos os organizadores.'],
 ];
@@ -185,7 +185,7 @@ function entregar_(sozinho) {
     cartaPresente_(p);
     dados.filter((x) => x.para === p.id && !x.avisado).forEach((x) => gravar_('Presentes', x.linha, 'avisado', agora_()));
   };
-  if (!sozinho) return void mandarParaTodos_(lista, '"você recebeu o seu presente"', enviar);
+  if (!sozinho) return void mandarParaTodos_(lista, '"chegou presente para você"', enviar);
   const cabem = lista.slice(0, MailApp.getRemainingDailyQuota());
   cabem.forEach(enviar);
   return cabem.length === lista.length;
@@ -363,7 +363,7 @@ function livres_(grupo, para) {
 // ——— os e-mails ———
 
 function cartaPresente_(p) {
-  carta_(p, `${p.nome}, alguém da BC tirou você`, `Oi, ${p.nome}!`, ['Você recebeu o seu presente no Amigo Secreto da Brazil Conference.', 'Alguém da equipe escolheu pensando em você e escreveu o porquê. O presente é de mentirinha. O recado é de verdade.', 'No final, você ainda vira estrela de filme natalino brasileiro. Baixa o seu cartão de Natal e agradece no grupo quem te mandou o presente.'], 'Abrir meu presente', 'presente_recebido');
+  carta_(p, `${p.nome}, alguém da BC tirou você`, `Oi, ${p.nome}!`, ['Chegou presente para você no Amigo Secreto da Brazil Conference.', 'Quem mandou escolheu pensando em você e escreveu o porquê. O presente é de mentirinha. O recado é de verdade.', 'No final, você ainda vira estrela de filme natalino brasileiro. Baixa o seu cartão de Natal e agradece no grupo quem te presenteou.'], 'Abrir agora', 'presente_recebido');
 }
 
 function carta_(p, assunto, titulo, corpo, botao, conteudo) {

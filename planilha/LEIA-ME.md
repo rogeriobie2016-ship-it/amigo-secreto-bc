@@ -24,7 +24,7 @@ Depois é só mandar o endereço `/exec` no projeto. Com ele, os dois links entr
 - **3b. Sortear só os organizadores (link 2)**: quando o cadastro dos organizadores terminar. Não mexe na gravação.
   - Organizador que se cadastrar depois do sorteio fica esperando: clique de novo no 3b e os atrasados formam outra roda, com pelo menos duas pessoas.
 - **4. Ver quem ainda não escolheu**: para cobrar no grupo.
-- **6. Entregar os presentes agora** ou **Ligar a entrega automática no dia**: manda o e-mail "você recebeu o seu presente".
+- **6. Entregar os presentes agora** ou **Ligar a entrega automática no dia**: manda o e-mail "chegou presente para você". No dia, sai um e-mail por pessoa, mesmo com dois presentes.
 
 ## Bom saber
 - Um Gmail comum manda até 100 e-mails por dia. Cadastro e sorteio não gastam e-mail. Se passar de 100 pessoas, a entrega automática continua no dia seguinte. No site, todo mundo já pode abrir na hora marcada.
