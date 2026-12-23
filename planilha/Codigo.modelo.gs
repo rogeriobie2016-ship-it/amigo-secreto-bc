@@ -24,7 +24,7 @@ const AJUSTES = [
   ['cadastro', 'aberto', 'Escreva "fechado" para parar de receber cadastros.'],
   ['chega_em_video', '', 'Link 1: quando os presentes podem ser abertos, no horário de Boston. Vazio: na hora em que são enviados.'],
   ['chega_em_todos', '2026-12-25 08:00', 'Link 2: quando os presentes podem ser abertos, no horário de Boston.'],
-  ['presentes_video', '2', 'Link 1: quantos presentes cada pessoa manda e recebe.'],
+  ['presentes_video', '1', 'Link 1: quantos presentes cada pessoa manda e recebe.'],
   ['presentes_todos', '1', 'Link 2: quantos presentes cada pessoa manda e recebe.'],
   ['site_video', 'https://rogeriobie2016-ship-it.github.io/amigo-secreto-bc/gravacao/', 'Endereço do link 1, da galera do vídeo.'],
   ['site_todos', 'https://rogeriobie2016-ship-it.github.io/amigo-secreto-bc/organizadores/', 'Endereço do link 2, de todos os organizadores.'],
@@ -79,8 +79,10 @@ const NA_HORA = 'video';
 function ligar_(todas, n) {
   const tirou = Object.fromEntries(todas.map((p) => [p.id, p.tirou.split(' ').filter(Boolean)]));
   const recebe = (id) => todas.filter((p) => tirou[p.id].includes(id)).length;
-  todas.forEach((p) => todas.forEach((q) => {
-    if (p !== q && tirou[p.id].length < n && !tirou[p.id].includes(q.id) && recebe(q.id) < n) tirou[p.id].push(q.id);
+  // quem acabou de entrar tira primeiro. Com um presente por pessoa, ninguém tira quem o tirou: fecha roda de três
+  const troca = (p, q) => n === 1 && tirou[q.id].includes(p.id);
+  todas.slice().reverse().forEach((p) => todas.forEach((q) => {
+    if (p !== q && tirou[p.id].length < n && !tirou[p.id].includes(q.id) && recebe(q.id) < n && !troca(p, q)) tirou[p.id].push(q.id);
   }));
   return { tirou, recebe };
 }
@@ -102,7 +104,7 @@ function completarGravacao() {
         tirou[p.id].push(para.id);
       }
       while (recebe(p.id) < n) {
-        const de = embaralhar_(todas.filter((q) => q !== p && !tirou[q.id].includes(p.id))).sort((a, b) => tirou[a.id].length - tirou[b.id].length)[0];
+        const de = embaralhar_(todas.filter((q) => q !== p && !tirou[q.id].includes(p.id))).sort((a, b) => tirou[a.id].length - tirou[b.id].length || tirou[p.id].includes(a.id) - tirou[p.id].includes(b.id))[0];
         tirou[de.id].push(p.id);
       }
     });
