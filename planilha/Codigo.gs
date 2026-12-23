@@ -39,7 +39,7 @@ function onOpen() {
     .addItem('1. Preparar a planilha', 'preparar')
     .addItem('2. Ver como está', 'situacao')
     .addSeparator()
-    .addItem('3a. Sortear só a gravação (link 1)', 'sortearGravacao')
+    .addItem('3a. Completar os pares da gravação (link 1)', 'completarGravacao')
     .addItem('3b. Sortear só os organizadores (link 2)', 'sortearOrganizadores')
     .addItem('4. Ver quem ainda não escolheu', 'faltam')
     .addSeparator()
@@ -71,9 +71,47 @@ function situacao() {
   dizer_(`${linhas.join('\n')}\n\nE-mails que a conta ainda pode mandar hoje: ${MailApp.getRemainingDailyQuota()}.`);
 }
 
-// Um sorteio por link: os cadastros fecham em horas diferentes, e sortear um não pode mexer no outro.
-function sortearGravacao() {
-  sortear_('video');
+// Um sorteio por link: os cadastros fecham em horas diferentes, e um não pode mexer no outro.
+// Link 1: ninguém espera sorteio. Cada cadastro novo já entra na conta, e aqui só se resolve quem sobrou no fim.
+const NA_HORA = 'video';
+
+/** Quem ainda pode mandar para quem ainda precisa receber, na ordem de chegada. O que já foi tirado não muda. */
+function ligar_(todas, n) {
+  const tirou = Object.fromEntries(todas.map((p) => [p.id, p.tirou.split(' ').filter(Boolean)]));
+  const recebe = (id) => todas.filter((p) => tirou[p.id].includes(id)).length;
+  todas.forEach((p) => todas.forEach((q) => {
+    if (p !== q && tirou[p.id].length < n && !tirou[p.id].includes(q.id) && recebe(q.id) < n) tirou[p.id].push(q.id);
+  }));
+  return { tirou, recebe };
+}
+const quantos_ = (g) => Math.max(1, Math.floor(Number(ajustes_()[`presentes_${g}`])) || 1);
+const guardar_ = (todas, tirou) => todas.forEach((p) => tirou[p.id].join(' ') !== p.tirou && gravar_('Pessoas', p.linha, 'tirou', tirou[p.id].join(' ')));
+
+function completarGravacao() {
+  const trava = travar_();
+  try {
+    const todas = pessoas_().filter((p) => p.grupo === NA_HORA);
+    if (todas.length < 2) return void dizer_('Ainda não tem gente suficiente. Precisa de pelo menos duas pessoas.');
+    const n = Math.min(todas.length - 1, quantos_(NA_HORA));
+    const { tirou, recebe } = ligar_(todas, n);
+    // quem sobrou manda para quem tem menos e recebe de quem mandou menos: alguém fica com um presente a mais
+    const mudou = new Set();
+    todas.forEach((p) => {
+      while (tirou[p.id].length < n) {
+        const para = embaralhar_(todas.filter((q) => q !== p && !tirou[p.id].includes(q.id))).sort((a, b) => recebe(a.id) - recebe(b.id))[0];
+        tirou[p.id].push(para.id);
+      }
+      while (recebe(p.id) < n) {
+        const de = embaralhar_(todas.filter((q) => q !== p && !tirou[q.id].includes(p.id))).sort((a, b) => tirou[a.id].length - tirou[b.id].length)[0];
+        tirou[de.id].push(p.id);
+      }
+    });
+    todas.forEach((p) => tirou[p.id].join(' ') !== p.tirou && mudou.add(p.nome));
+    guardar_(todas, tirou);
+    dizer_(mudou.size ? `Pronto, ninguém ficou de fora. Estas pessoas têm mais um presente para mandar, avise no grupo:\n\n${[...mudou].join(', ')}` : 'Todo mundo da gravação já tem o seu par.');
+  } finally {
+    trava.releaseLock();
+  }
 }
 function sortearOrganizadores() {
   sortear_('todos');
@@ -215,6 +253,11 @@ const ACOES = {
       const codigo = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '');
       aba_('Pessoas').appendRow([Utilities.getUuid().slice(0, 8), grupo, nome, email, funcao, area, cidade, codigo, agora_(), '', '0', ''].map(texto_));
       SpreadsheetApp.flush();
+      if (grupo === NA_HORA) {
+        const dela = pessoas_().filter((p) => p.grupo === grupo);
+        guardar_(dela, ligar_(dela, quantos_(grupo)).tirou);
+        SpreadsheetApp.flush();
+      }
       return Object.assign({ codigo }, retrato_(pessoa_(codigo)));
     } finally {
       trava.releaseLock();
@@ -288,6 +331,8 @@ function retrato_(p) {
     chegaEm: quando ? quando.toISOString() : null,
     tirou: devo.length && !prazo ? quem(devo[0]) : null,
     restam: prazo ? 0 : devo.length,
+    // no link 1, quantas pessoas ainda faltam aparecer para ela mandar
+    espera: p.grupo === NA_HORA ? Math.max(0, quantos_(p.grupo) - p.tirou.split(' ').filter(Boolean).length) : 0,
     mandei: dados.filter((x) => x.de === p.id).map((x) => ({ presente: x.presente, recado: x.recado, musica: x.musica, para: quem(x.para) })),
     ganhei: aberto ? dados.filter((x) => x.para === p.id).map((x) => ({ presente: x.presente, recado: x.recado, musica: x.musica, de: quem(x.de) })) : [],
     livres: devo.length && !prazo ? livres_(p.grupo, devo[0]) : [],
